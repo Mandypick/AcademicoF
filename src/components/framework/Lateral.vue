@@ -1,4 +1,3 @@
-
 <template>
     <div class="h-screen w-60">
         <div class="flex min-h-full flex-1 flex-col bg-gray-800">
@@ -26,23 +25,22 @@
 
             <div v-if="Config.status == 'development'" class="flex-1 text-sm w-full px-1">
               <div class="w-full inline-flex text-orange-500 leading-4">
-                <p>estado:</p><p class="ml-2 capitalize">{{ Config.status }}</p>
+                <span>estado:</span><span class="ml-2 capitalize">{{ Config.status }}</span>
               </div>
-              <p class="w-full inline-flex text-orange-500 leading-4">
-                <p>versión:</p><p class="ml-2 capitalize text-xs">{{ Config.version.split(" ")[1] +" "+ Config.version.split(" ")[2] }}</p>
-              </p>
-              <p class="text-pink-500"><span class="text-orange-500">login:</span> {{Store.state.login }}</p>
-              <p class="w-full leading-4 inline-flex space-x-5">
+              <div class="w-full inline-flex text-orange-500 leading-4">
+                <span>versión:</span><span class="ml-2 capitalize text-xs">{{ Config.version.split(" ")[1] +" "+ Config.version.split(" ")[2] }}</span>
+              </div>
+              <div class="text-pink-500"><span class="text-orange-500">login:</span> {{Store.state.login }}</div>
+              <div class="w-full leading-4 inline-flex space-x-5">
                 <button
                     @click="Getlogin"
                     class="text-indigo-500 rounded h-4 w-20 bg-indigo-100"
                 >
-                    <p class="capitalize text-xs">
+                    <span class="capitalize text-xs">
                         GetLogin
-                    </p>
-
+                    </span>
                 </button>
-              </p>
+              </div>
             </div>
 
             <div class="space-y-1 px-2 py-4">                    
@@ -53,7 +51,6 @@
             </div>
             
         </div>
-
     </div>
 </template>
   
@@ -96,7 +93,6 @@ const navigation = ref([
     // { name: 'Personas', href: 'personas', icon: UserCircleIcon, current: false },
     { name: 'Sedes', href: 'sedes', icon: BuildingLibraryIcon },
     { name: 'Año Lectivo', href: 'lectivos', icon: RocketLaunchIcon },
-    
 ])
 
 const Getlogin = async()=>{
@@ -109,5 +105,4 @@ const Getlogin = async()=>{
 const cerrar_sesion = async ()=>{ 
     Aplicacion.cerrar_sesion()
 }
-  
 </script>

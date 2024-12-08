@@ -6,7 +6,8 @@
     "build": "vite build",
     "preview": "vite preview --port 4173",
     "format": "npx prettier --write .",
-    "start": "npx http-server --proxy http://localhost:${PORT}? dist"
+    "start": "npx http-server --proxy http://localhost:${PORT}? dist",
+    "prepare": "husky install"
   },
   "lint-staged": {
     "*.{js,ts,tsx}": [
@@ -32,7 +33,10 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "4.3.3",
     "autoprefixer": "10.4.13",
-    "husky": "^9.1.7",
+    "eslint": "^9.16.0",
+    "eslint-plugin-vue": "^9.32.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^15.2.10",
     "postcss": "8.4.18",
     "prettier": "^3.4.2",
     "tailwindcss": "3.2.1",
