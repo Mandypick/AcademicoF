@@ -1,20 +1,21 @@
 <template>
-    <div class="w-full flex justify-center">
-        <div class="h-5 p-5">
-            <h5>Hola! 👋🏻, Esta es la version 3.0 de <strong>Academic</strong>.</h5>
-            <br>
-            <p class="">Si encuentra algún problema por favor contactarse al siguiente Whatsapp : 312 666 5895</p>
-        </div>
+  <div class="w-full flex justify-center">
+    <div class="h-5 p-5">
+      <h5>Hola! 👋🏻, Esta es la version 3.0 de <strong>Academic</strong>.</h5>
+      <br />
+      <p class="">
+        Si encuentra algún problema por favor contactarse al siguiente Whatsapp
+        : 312 666 5895
+      </p>
     </div>
+  </div>
 </template>
 <script>
-import { defineComponent } from "vue"    
+import { defineComponent } from "vue";
 
 export default defineComponent({
-mounted(){
-    this.$nextTick(()=>{
-        
-    })
-}
-})
+  mounted() {
+    this.$nextTick(() => {});
+  },
+});
 </script>

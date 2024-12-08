@@ -1,19 +1,26 @@
 <template>
-  <div class="h-screen overflow-hidden relative bg-gradient-to-r from-gray-800 to-gray-900 max-w-8xl">
+  <div
+    class="h-screen overflow-hidden relative bg-gradient-to-r from-gray-800 to-gray-900 max-w-8xl"
+  >
     <BarraInicio></BarraInicio>
     <section class="bg-gray-900">
-      <div class="flex flex-col items-center justify-top px-6 py-8 mx-auto md:h-screen lg:py-0">
-        <a href="#" class="flex items-center mb-6 pt-3 text-2xl font-semibold text-white" >
-          <img
-            class="w-8 h-8 mr-2 mt-1"
-            src="/images/logo.svg"
-            alt="logo"
-          />
+      <div
+        class="flex flex-col items-center justify-top px-6 py-8 mx-auto md:h-screen lg:py-0"
+      >
+        <a
+          href="#"
+          class="flex items-center mb-6 pt-3 text-2xl font-semibold text-white"
+        >
+          <img class="w-8 h-8 mr-2 mt-1" src="/images/logo.svg" alt="logo" />
           Academic
         </a>
-        <div class="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
+        <div
+          class="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700"
+        >
           <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
+            <h1
+              class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white"
+            >
               Iniciar sesión
             </h1>
             <form class="space-y-4 md:space-y-6" action="#">
@@ -86,53 +93,62 @@
 </template>
 
 <script lang="js">
-
-import { watchEffect, watch, ref, defineComponent, computed, getCurrentInstance } from "vue"
-import Store from '@/store'
-import BarraInicio from '@/components/framework/NavbarInicio.vue'
-import Aplicacion from '@/controllers/Aplicacion'
-import Router from '@/router'
+import {
+  watchEffect,
+  watch,
+  ref,
+  defineComponent,
+  computed,
+  getCurrentInstance,
+} from "vue";
+import Store from "@/store";
+import BarraInicio from "@/components/framework/NavbarInicio.vue";
+import Aplicacion from "@/controllers/Aplicacion";
+import Router from "@/router";
 
 export default defineComponent({
-    'name':'Entrar',
-    'components':{
-        BarraInicio
-    },
-    setup(){
-        // data
-        const email = ref('')
-        const password = ref('')
-        const sesion = ref(true)
-        const errores = ref([])
+  name: "Entrar",
+  components: {
+    BarraInicio,
+  },
+  setup() {
+    // data
+    const email = ref("");
+    const password = ref("");
+    const sesion = ref(true);
+    const errores = ref([]);
 
-        // methods
-        const entrar = ()=>{
+    // methods
+    const entrar = () => {
+      errores.value = [];
 
-            errores.value = []
+      if (!email.value) {
+        errores.value.push("Ingrese email!");
+      }
+      if (!password.value) {
+        errores.value.push("Ingrese contraseña!");
+      }
 
-            if(!email.value ){ errores.value.push('Ingrese email!') }
-            if(!password.value ){ errores.value.push('Ingrese contraseña!') }
+      if (errores.value.length) {
+        alert(errores.value[0]);
+      } else {
+        Aplicacion.login({
+          email: email.value,
+          password: password.value,
+          sesion: sesion.value,
+        });
+      }
+    };
 
-            if(errores.value.length){
-                alert(errores.value[0])
-            }else{
-                Aplicacion.login({'email':email.value,'password':password.value,'sesion':sesion.value})
-            }
-
-        }
-
-        return{
-            entrar,
-            email,
-            password,
-            sesion
-        }
-
-    },
-    mounted(){
-        this.$nextTick(()=>{
-        })
-    }
-})
+    return {
+      entrar,
+      email,
+      password,
+      sesion,
+    };
+  },
+  mounted() {
+    this.$nextTick(() => {});
+  },
+});
 </script>
-
