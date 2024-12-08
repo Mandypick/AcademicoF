@@ -1,54 +1,48 @@
-    
-import Store  from "@/store"
-import Fetch from "@/fetch"
-import Aplicacion from "@/controllers/Aplicacion"
+import Store from "@/store";
+import Fetch from "@/fetch";
+import Aplicacion from "@/controllers/Aplicacion";
 
 const Controller = {
+  index: async function () {
+    const response = await Fetch.post("/docente/index");
 
-    'index': async function(){
-
-        const response = await Fetch.post('/docente/index')
-
-        if(response.status){
-            Store.commit('set_docentes', response.docentes)
-        }
-
-        if(response.error == 500){
-            Aplicacion.redirect_end_sesion(response)
-        }
-        return response
-    },
-
-    'store': async function(json){
-
-        const response = await Fetch.post('/docente/store',json)
-
-        if(response.status){
-            Store.dispatch('add_docente',response.docente)
-        }else{
-            alert("Docente ya existe!")
-        }
-
-        if(response.error == 500){
-            Aplicacion.redirect_end_sesion(response)
-        }
-        return response
-    },
-
-    'update': async function(json){
-
-        const response = await Fetch.put('/docente/update', json)
-
-        if(response.status){
-            Store.dispatch('update_docente',json)
-        }
-
-        if(response.error == 500){
-            Aplicacion.redirect_end_sesion(response)
-        }
-        return response
+    if (response.status) {
+      Store.commit("set_docentes", response.docentes);
     }
 
-}
+    if (response.error == 500) {
+      Aplicacion.redirect_end_sesion(response);
+    }
+    return response;
+  },
 
-export default Controller
+  store: async function (json) {
+    const response = await Fetch.post("/docente/store", json);
+
+    if (response.status) {
+      Store.dispatch("add_docente", response.docente);
+    } else {
+      alert("Docente ya existe!");
+    }
+
+    if (response.error == 500) {
+      Aplicacion.redirect_end_sesion(response);
+    }
+    return response;
+  },
+
+  update: async function (json) {
+    const response = await Fetch.put("/docente/update", json);
+
+    if (response.status) {
+      Store.dispatch("update_docente", json);
+    }
+
+    if (response.error == 500) {
+      Aplicacion.redirect_end_sesion(response);
+    }
+    return response;
+  },
+};
+
+export default Controller;

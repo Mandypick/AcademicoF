@@ -1,18 +1,17 @@
-import { createStore } from 'vuex'
+import { createStore } from "vuex";
 
 const Aplicacion = createStore({
-    state () {
-        return {
-            // Aplicacion
-            loading: false
-        }
+  state() {
+    return {
+      // Aplicacion
+      loading: false,
+    };
+  },
+  mutations: {
+    set_loading(state, boolean) {
+      state.loading = boolean;
     },
-    mutations: {
-        set_loading(state,boolean){
-            state.loading = boolean
-        }
-    }
+  },
+});
 
-})
-
-export default Aplicacion
+export default Aplicacion;
