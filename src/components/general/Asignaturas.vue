@@ -302,8 +302,8 @@ export default defineComponent({
     const asignatura = ref({
       asignatura_id: 0,
       nombre: "",
-      ih: 0,
-      hcd: 0,
+      ih: 1,  // Changed from 0 to 1
+      hcd: 1, // Changed from 0 to 1
       docente_id: 0,
       asinatura_id: 0,
       sede_id: 0,
@@ -317,8 +317,8 @@ export default defineComponent({
       asignatura.value = {
         asignatura_id: 0,
         nombre: "",
-        ih: 0,
-        hcd: 0,
+        ih: 1,  // Changed from 0 to 1
+        hcd: 1, // Changed from 0 to 1
         docente_id: 0,
         asinatura_id: 0,
         sede_id: 0,
