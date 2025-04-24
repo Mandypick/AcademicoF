@@ -1,3 +1,4 @@
+
 <template>
   <div class="mt-2 h-[90%] pb-2 flex w-auto lg:px-2">
     <div class="rounded border border-gray-300 h-full w-full">
@@ -23,10 +24,10 @@
             seccion = 1;
             clearform();
           "
-          :class="seccion == 1 ? 'bg-indigo-800 text-gray-50' : 'bg-indigo-200'"
-          class="shadow-gray-200 shadow-md w-10 cursor-pointer rounded text-center h-7 leading-6 text-gray-400 font-semibold text-2xl"
+          :class="seccion == 1 ? 'bg-indigo-800 text-gray-50' : 'bg-indigo-200 text-gray-600'"
+          class="shadow-gray-200 shadow-md w-48 cursor-pointer rounded text-center h-7 leading-6  font-semibold text-sm"
         >
-          +
+          + Crear nueva materia
         </p>
       </div>
 
@@ -249,7 +250,7 @@
               clearform();
               seccion = 0;
             "
-            class="w-full lg:w-32 mt-3 mb-3 h-7 shadow-md shadow-indigo-500 rounded bg-indigo-800 text-gray-50 px-2"
+            class="w-full lg:w-32 mt-3 mb-3 h-7 shadow-md  rounded bg-amber-300 text-gray-500 px-2"
           >
             Cancelar
           </button>
