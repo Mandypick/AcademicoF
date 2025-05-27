@@ -96,6 +96,11 @@ const Router = createRouter({
           name: "Boletin",
           component: () => import("@/components/generables/Boletin.vue"),
         },
+        {
+          path: 'admin',
+          name: 'Admin',
+          component: () => import('@/components/general/Admin.vue'),
+        }
       ],
     },
     {

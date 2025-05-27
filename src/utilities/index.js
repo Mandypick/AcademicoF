@@ -56,6 +56,15 @@ const funciones = {
       timer: 1300,
     });
   },
+  show_error(msg) {
+    $swal.fire({
+      position: "top-end",
+      icon: "error",
+      title: msg,
+      showConfirmButton: false,
+      timer: 2000,
+    });
+  },
   firstLetter(name) {
     return (
       name

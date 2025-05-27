@@ -75,7 +75,8 @@ import{
     DocumentArrowDownIcon,
     AcademicCapIcon,
     RectangleStackIcon,
-    RocketLaunchIcon
+    RocketLaunchIcon,
+    KeyIcon
 } from '@heroicons/vue/24/outline'
   
 const navigation = ref([
@@ -93,6 +94,8 @@ const navigation = ref([
     // { name: 'Personas', href: 'personas', icon: UserCircleIcon, current: false },
     { name: 'Sedes', href: 'sedes', icon: BuildingLibraryIcon },
     { name: 'Año Lectivo', href: 'lectivos', icon: RocketLaunchIcon },
+    { name: "Admin", href: "admin", icon: KeyIcon },
+
 ])
 
 const Getlogin = async()=>{
