@@ -34,3 +34,11 @@ body {
 .bg-gray-100 {
   background-color: #f7fafc;
 }
+.v-enter-active,
+.v-leave-active {
+  transition: opacity 0.5s ease;
+}
+.v-enter-from,
+.v-leave-to {
+  opacity: 0;
+}

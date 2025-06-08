@@ -14,10 +14,14 @@
         </p>
         <p
           @click="seccion = 1"
-          :class="seccion == 1 ? 'bg-indigo-800 text-gray-50' : 'bg-indigo-200'"
-          class="shadow-gray-200 shadow-md w-10 cursor-pointer rounded text-center h-7 leading-6 text-gray-400 font-semibold text-2xl"
+          :class="
+            seccion == 1
+              ? 'bg-indigo-800 text-gray-50'
+              : 'bg-indigo-200 text-gray-600'
+          "
+          class="shadow-gray-200 shadow-md w-48 cursor-pointer rounded text-center h-7 leading-6 font-semibold text-sm"
         >
-          +
+          + Agregar nuevo grado
         </p>
       </div>
       <hr class="mt-3 border border-gray-200" />
@@ -47,17 +51,20 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200 bg-white">
-                <tr v-for="(grado, index) in grados">
+                <tr v-for="(grado, index) in grados" :key="index + '-Tgrados'">
                   <td class="h-16 px-5">
                     <div class="flex items-center">
-                      <div class="font-medium text-gray-900 text-xl">
-                        <strong>{{ grado.nombre }}</strong>
-                      </div>
-                      <div class="text-gray-600">
-                        {{ filter_director(grado.docente_id) }}
+                      <div class="">
+                        <div class="font-medium text-gray-900 text-xl">
+                          <strong>{{ grado.nombre }}</strong>
+                        </div>
+                        <div class="text-gray-600">
+                          {{ filter_director(grado.docente_id) }}
+                        </div>
                       </div>
                     </div>
                   </td>
+
                   <td
                     class="whitespace-nowrap px-3 py-4 text-sm text-indigo-600 hover:text-indigo-900 hover:cursor-pointer"
                   >

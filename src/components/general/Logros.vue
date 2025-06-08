@@ -107,6 +107,7 @@
                         </div>
                       </div>
                     </td>
+
                     <td
                       @click="get_logros(asig)"
                       title="ver logros"
@@ -125,34 +126,40 @@
       <!-- Logros -->
       <div
         v-if="seccion == 1"
-        class="mt-3 flex-1 h-[84%] pb-3 overflow-y-auto space-y-3"
+        class="mt-3 flex-1 h-[84%] pb-3 overflow-y-auto space-y-7"
       >
         <div
-          :key="index"
-          v-for="(item, index, key) in logros"
+          :key="index + '-inputLogro'"
+          v-for="(logro, index, key) in logros"
           class="mx-auto w-full lg:w-3/4 px-2"
         >
           <div
             class="w-full rounded rounded-b-none shadow shadow-teal-500 bg-teal-600 text-center h-7 text-gray-50 font-semibold text-lg"
           >
-            {{ comp_periodo(item.periodo) }} Periodo
+            {{ comp_periodo(logro.periodo) }} Periodo
           </div>
-          <div class="">
+          <div>
             <textarea
-              v-model="item[nivel_logro]"
+              v-model="logro[nivel_logro]"
+              @input="OnInputLogro(logro)"
+              @focus="OnFocusInputLogro(index + '-inputLogro')"
               class="appearance-none shadow focus:outline-none focus:ring-1 focus:ring-teal-500 shadow-teal-500 focus:shadow-none text-center font-semibold text-md placeholder:text-md placeholder:text-center rounded border-t-0 rounded-t-none w-full"
               name=""
               id="edit_apro"
               rows="3"
             ></textarea>
           </div>
-          <div class="flow-root">
-            <button
-              @click="update_logro(item)"
-              class="float-right w-64 h-6 px-2 rounded shadow shadow-indigo-500 bg-indigo-800 text-gray-50 font-semibold"
-            >
-              Actualizar {{ comp_periodo(item.periodo) }} periodo
-            </button>
+          <div class="relative">
+            <transition class="absolute -top-1 left-0">
+              <div
+                v-if="currentIndexFocusInput == index + '-inputLogro'"
+                class="w-full h-6 px-2 rounded shadow shadow-orange-300 bg-orange-200 text-gray-800 font-semibold border border-orange-300"
+              >
+                <p class="text-center">
+                  Los cambios se guardarán automáticamente
+                </p>
+              </div>
+            </transition>
           </div>
         </div>
       </div>
@@ -187,8 +194,11 @@ export default defineComponent({
     let seccion = ref(0);
     let nivel_logro = ref("bajo"); //ref('bajo'): Nivel de logro seleccionado por defecto cuando se hace clic en "Ver Logros"
     let errores = ref([]);
+    let currentTimeOutInputLogro = ref(null);
+    let currentTimeOutFocusInputLogro = ref(null);
+    let currentIndexFocusInput = ref("");
 
-    //# methods
+    //# method
     const update_logro = (_logro) => {
       errores.value = [];
 
@@ -263,6 +273,24 @@ export default defineComponent({
       };
       return periodos[numero];
     };
+    const OnInputLogro = (_logro) => {
+      if (currentTimeOutInputLogro.value != null) {
+        clearTimeout(currentTimeOutInputLogro.value);
+      }
+      currentTimeOutInputLogro.value = setTimeout(() => {
+        update_logro(_logro);
+      }, 2000);
+    };
+
+    const OnFocusInputLogro = (_indexInput) => {
+      currentIndexFocusInput.value = _indexInput;
+      if (currentTimeOutFocusInputLogro.value != null) {
+        clearTimeout(currentTimeOutFocusInputLogro.value);
+      }
+      currentTimeOutFocusInputLogro.value = setTimeout(() => {
+        currentIndexFocusInput.value = "";
+      }, 5000);
+    };
 
     //# computed
     const asignaturas = computed(() => Store.state.asignaturas);
@@ -295,6 +323,9 @@ export default defineComponent({
       update_logro,
       filter_director,
       comp_periodo,
+      OnInputLogro,
+      OnFocusInputLogro,
+      currentIndexFocusInput,
     };
   },
   mounted() {
