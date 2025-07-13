@@ -115,6 +115,11 @@ const Router = createRouter({
       component: () => import("@/views/Acerca.vue"),
     },
     {
+      path: "/tablas",
+      name: "Tablas",
+      component: () => import("@/views/Tablas.vue"),
+    },
+    {
       path: "/:pathMatch(.*)*",
       name: "Error",
       component: Error,
