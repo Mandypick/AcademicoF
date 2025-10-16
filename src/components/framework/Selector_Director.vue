@@ -156,13 +156,8 @@ export default defineComponent({
     //# methods
     const set_director = (json) => {
       director_id.value = json.director_id;
-      console.log("docente_id: " + director_id.value);
-      let actual_generable_director = { docente_id: director_id };
-      console.log(actual_generable_director);
-      Store.commit("set_actual_generable_director", actual_generable_director);
+      Store.commit("set_actual_generable_director", { docente_id: director_id });
     };
-
-    console.log("director_id: " + director_id.value);
 
     const mostrar_menu = () => {
       if (!modulo.value) {
@@ -246,9 +241,7 @@ export default defineComponent({
     });
 
     watch(director_id, (value) => {
-      if (value > 0) {
-        emitir(value);
-      }
+      emitir(value);
     });
 
     watch(buscador_nombre, (value) => {

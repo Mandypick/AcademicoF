@@ -1,7 +1,7 @@
 <template>
   <div class="mt-2 h-[90%] pb-2 flex w-auto lg:px-2">
     <!-- CONTENEDOR DE OPCIONES PARA GENERARBLES -->
-    <div v-if="seccion == 0" id="div_generables_grado" class="w-full h-full">
+    <div v-if="seccion.numero == 0" id="div_generables_grado" class="w-full h-full">
       <div class="rounded border border-gray-300 h-full">
         <p class="text-gray-500 mt-3 text-center font-semibold text-lg">
           Generables Grado
@@ -34,9 +34,6 @@
         <div class="block">
           <div class="mt-3 flex items-center mx-auto">
             <!-- si el recurso es entre rango 1 - 10 NO REQUIERE selección de estudiante  -->
-            <!-- 
-                        <button v-if="actual_generable.recurso < 10" @click="pedir_director_curso()" class="mx-auto w-64 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded text-center h-7 leading-6 text-gray-100 font-semibold text-md">
-                        -->
             <!-- VALIDACIONES PARA SOLICITAR DATOS -->
             <p
               v-if="
@@ -64,15 +61,13 @@
             >
               Para "Planilla" por favor marque un periodo entre 1 y 4 ...
             </p>
-            <!--
-                        Al hacer clic en el botón "Generar Boletín" o "Generar Informe" solicitar el director de curso cambiando a la sección 1
-                        -->
+            <!--Al hacer clic en el botón "Generar Boletín" o "Generar Informe" solicitar el director de curso cambiando a la sección 1-->
             <button
               v-else-if="
                 actual_generable.recurso == 1 ||
                 (actual_generable.recurso == 2 && actual_periodo.periodo == 5)
               "
-              @click="seccion = 1"
+              @click="set_seccion(enum_secciones[1])"
               class="mx-auto w-64 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded text-center h-7 leading-6 text-gray-100 font-semibold text-md"
             >
               <p class="capitalize">Descargar {{ actual_generable.nombre }}</p>
@@ -91,18 +86,18 @@
             <!-- si el recurso es entre rango 11 - 20 REQUIERE selección de estudiante  -->
             <div
               v-else-if="actual_generable.recurso > 10"
-              class="mx-auto w-96 bg-pink-700 shadow-pink-500 shadow-md rounded text-center h-7 leading-6 text-gray-100 font-semibold text-md"
+              class="mx-auto w-96 text-pink-700 text-center h-7 leading-6 text-gray-100 font-semibold text-md"
             >
               <p class="">
                 Seleccione el estudiante a generar el
-                <span class="capitalize">{{ actual_generable.nombre }}</span>
+                <span class="capitalize">{{ actual_generable.nombre }}!</span>
               </p>
             </div>
           </div>
         </div>
 
         <!-- Matriculas -->
-        <div v-if="seccion == 0" class="mt-3 px-4 sm:px-6 lg:px-8 h-full">
+        <div v-if="seccion.numero == 0" class="mt-3 px-4 sm:px-6 lg:px-8 h-full">
           <div v-if="!matriculas.length" class="sm:flex sm:items-center">
             <p class="px-2 font-semibold text-gray-500">
               No hay matriculas creadas
@@ -173,9 +168,7 @@
                             ? 'bg-green-100 text-green-800'
                             : 'bg-red-100 text-red-800'
                         "
-                        >{{
-                          matricula.estudiante_estado ? "Activo" : "Inactivo"
-                        }}
+                        >{{matricula.estudiante_estado ? "Activo" : "Inactivo"}}
                       </span>
                     </td>
                     <td
@@ -184,16 +177,19 @@
                     >
                       <button
                         @click="
-                          seccion = 2;
-                          Matricula_Global = matricula;
-                        "
-                        class="my-1 w-full px-2 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded text-center h-7 leading-6 text-gray-100 font-semibold text-md"
+                        set_tipo_certificado(enum_tipos_certificado[1])
+                        set_seccion(enum_secciones[2]);//modal-selector-certificado-estudio
+                        set_matricula_global(matricula);"
+                        class="my-1 w-full px-2 bg-pink-700 shadow-pink-300 shadow cursor-pointer rounded text-center h-7 leading-6 text-gray-100 font-semibold text-md"
                       >
                         Certificado de Estudio
                       </button>
                       <button
-                        @click="generar_certificado_notas(matricula)"
-                        class="my-1 w-full px-2 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded text-center h-7 leading-6 text-gray-100 font-semibold text-md"
+                        @click="
+                        set_tipo_certificado(enum_tipos_certificado[2])
+                        set_seccion(enum_secciones[3]);//modal-selector-certificado-notas
+                        set_matricula_global(matricula);"
+                        class="my-1 w-full px-2 bg-teal-700 shadow-teal-300 shadow cursor-pointer rounded text-center h-7 leading-6 text-gray-100 font-semibold text-md"
                       >
                         Certificado de Notas
                       </button>
@@ -209,7 +205,7 @@
 
     <!-- CONTENEDOR DE SELECCION DEL DIRECTOR DE CURSO QUE VA A APARECER EN EL GENERABLE -->
     <!-- <div id="div_seleccion_director" style="visibility: hidden; height: 0px;" > -->
-    <div v-if="seccion == 1" id="div_seleccion_director">
+    <div v-if="seccion.numero == 1" class="mx-auto w-1/2">
       <!-- Titulo -->
       <div class="w-full text-center pt-5">
         <!-- Texto de descripcion de archivo a generar-->
@@ -235,10 +231,9 @@
           <p class="mx-2 font-semibold text-gray-500 text-md">
             Director de curso
           </p>
-          <SelectorDirector
-            @set_director="set_director()"
+          <SelectorDocente
             class="mx-auto"
-          ></SelectorDirector>
+          ></SelectorDocente>
         </div>
       </div>
 
@@ -255,8 +250,7 @@
             Fecha del Boletin
           </p>
           <input
-            id="fecha_boletin"
-            @change="set_fecha_boletin"
+            @change="(e)=>set_fecha_boletin(e)"
             required
             type="date"
             class="mx-2 font-semibold text-gray-500 text-md border-gray-300 bg-white rounded cursor-pointer h-8 pl-2 pr-8 py-1 px-2 focus:outline-none shadow-md shadow-indigo-100 focus:border-indigo-500 transition ease-in-out duration-150 sm:text-sm sm:leading-5"
@@ -265,35 +259,34 @@
       </div>
 
       <!-- Contenedor botón Generar -->
-      <div class="w-full px-6 mt-5">
-        <button
-          @click="generar_archivo(matri)"
-          class="my-1 w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded h-7 leading-6 text-gray-100 font-semibold text-center"
-        >
-          Generar
-        </button>
+      <div class="w-full px-6 mt-5 flow-root">
         <button
           @click="
-            seccion = 0;
+            set_seccion(enum_secciones[0]); // vista-matriculas
             clearform();
           "
-          class="my-1 w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded h-7 leading-6 text-gray-100 font-semibold text-center mx-4"
+          class="float-left my-1 w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded h-7 leading-6 text-gray-100 font-semibold text-center mx-4"
         >
           Volver
         </button>
+        <button
+          @click="
+          generar_archivo()"
+          class="float-right my-1 w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded h-7 leading-6 text-gray-100 font-semibold text-center"
+        >
+          Generar Boletin
+        </button>
+        
       </div>
 
-      <label id="labelResultado" style="visibility: hidden"
-        >{{ actual_generable.nombre }} generado exitosamente</label
-      >
     </div>
 
-    <!-- CONTENEDOR DE DATOS SOLICITADOS PARA GENERAR CERTIFICADO DE ESTUDIO -->
-    <div v-if="seccion == 2" class="mx-auto w-1/2" id="div_certificado_datos">
+    <!-- MODAL CERTIFICADO DE ESTUDIO -->
+    <div v-if="seccion.numero == 2" class="mx-auto w-1/2">
       <!-- Titulo -->
       <div class="w-full text-center pt-5">
         <p class="font-semibold text-gray-500 text-md">
-          CERTIFICADO DE {{ tipo_certificado }}
+          CERTIFICADO DE {{ tipo_certificado.tipo }}
         </p>
       </div>
 
@@ -320,8 +313,7 @@
             Fecha del certificado:
           </p>
           <input
-            id="datos_constancia_estudio_fecha"
-            @change="set_fecha_constancia_estudio()"
+            @change="(e)=>set_fecha_constancia_estudio(e)"
             required
             type="date"
             class="mx-2 font-semibold text-gray-500 text-md border-gray-300 bg-white rounded cursor-pointer h-8 pl-2 pr-8 py-1 px-2 focus:outline-none shadow-md shadow-indigo-100 focus:border-indigo-500 transition ease-in-out duration-150 sm:text-sm sm:leading-5"
@@ -334,8 +326,7 @@
             Razón del certificado:
           </p>
           <input
-            id="datos_constancia_estudio_razon"
-            @change="set_razon_constancia_estudio()"
+            @change="(e)=>set_razon_constancia_estudio(e)"
             required
             type="text"
             value=""
@@ -348,7 +339,7 @@
       <div class="w-full px-6 mt-10 flow-root">
         <button
           @click="
-            seccion = 0;
+            set_seccion(enum_secciones[0]);//vista-matriculas
             clearform();
           "
           class="float-left w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded text-center h-7 leading-6 text-white font-semibold mx-4"
@@ -357,10 +348,72 @@
         </button>
 
         <button
-          @click="generar_certificado_estudio(Matricula_Global)"
+          @click="generar_certificado_estudio()"
           class="float-right w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded text-center h-7 leading-6 text-gray-100 font-semibold"
         >
-          Generar Certificado
+          Generar Certificado Estudio
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL CERTIFICADO DE NOTAS -->
+    <div v-if="seccion.numero == 3" class="mx-auto w-1/2">
+      <!-- Titulo -->
+      <div class="w-full text-center pt-5">
+        <p class="font-semibold text-gray-500 text-md">
+          CERTIFICADO DE {{ tipo_certificado.tipo }}
+        </p>
+      </div>
+
+      <!-- Contenedor Nombre del Estudiante -->
+      <div class="w-full px-4 py-5">
+        <!-- Contenedor Nombre del Estudiante -->
+        <div class="w-full border px-2 py-3 rounded">
+          <p class="font-semibold text-gray-500 text-md">
+            Estudiante:
+            <span class="font-semibold text-indigo-500 capitalize text-md"
+              >{{ Matricula_Global.nombres }}
+              {{ Matricula_Global.apellidos }}</span
+            >
+          </p>
+        </div>
+      </div>
+      <!-- 
+            Contenedor datos solicitados
+            -->
+      <div class="w-full px-4 mt-5">
+        <!-- Fecha del certificado -->
+        <div class="w-full">
+          <p class="mx-2 font-semibold text-gray-500 text-md">
+            Fecha del certificado:
+          </p>
+          <input
+            @change="(e)=>set_fecha_certificado_notas(e)"
+            required
+            type="date"
+            class="mx-2 font-semibold text-gray-500 text-md border-gray-300 bg-white rounded cursor-pointer h-8 pl-2 pr-8 py-1 px-2 focus:outline-none shadow-md shadow-indigo-100 focus:border-indigo-500 transition ease-in-out duration-150 sm:text-sm sm:leading-5"
+          />
+        </div>
+
+      </div>
+
+      <!-- Contenedor botón Generar Certificado -->
+      <div class="w-full px-6 mt-10 flow-root">
+        <button
+          @click="
+            set_seccion(enum_secciones[0]);//vista-matriculas
+            clearform();
+          "
+          class="float-left w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded text-center h-7 leading-6 text-white font-semibold mx-4"
+        >
+          Volver
+        </button>
+
+        <button
+          @click="generar_certificado_notas()"
+          class="float-right w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded text-center h-7 leading-6 text-gray-100 font-semibold"
+        >
+          Generar Certificado Notas
         </button>
       </div>
     </div>
@@ -371,7 +424,7 @@
 import { watchEffect, watch, ref, defineComponent, computed } from "vue";
 import Navbar from "@/components/framework/Navbar.vue";
 import Lateral from "@/components/framework/Lateral.vue";
-import SelectorDirector from "@/components/framework/Selector_Docente.vue";
+import SelectorDocente from "@/components/framework/Selector_Docente.vue";
 import SelectorGrado from "@/components/framework/Selector_Grado.vue";
 import SelectorPeriodo from "@/components/framework/Selector_Periodo.vue";
 import SelectorGenerable from "@/components/framework/Selector_Generable.vue";
@@ -386,7 +439,7 @@ export default defineComponent({
   components: {
     Navbar,
     Lateral,
-    SelectorDirector,
+    SelectorDocente,
     SelectorGrado,
     SelectorPeriodo,
     SelectorGenerable,
@@ -394,33 +447,33 @@ export default defineComponent({
   },
   setup() {
     //# data
-    let seccion = ref(0);
-    let errores = ref([]);
+    const seccion = ref({"numero":0,"vista":"seccion-matriculas"})
+    const Matricula_Global = ref({});
+    const errores = ref([]);
+    const tipo_certificado = ref({"numero":0,"tipo":"N/A"});
 
-    let Matricula_Global = ref(undefined);
-    let fecha_constancia_estudio = "";
-    let razon_constancia_estudio = "";
-    let fecha_certificado_estudio = "";
-    let fecha_boletin = "";
-    let director_id = 0;
-    let tipo_certificado = ref("");
+    const enum_tipos_certificado = [
+      {"numero":0,"tipo":"NA"},
+      {"numero":1,"tipo":"ESTUDIO"},
+      {"numero":2,"tipo":"NOTAS"}
+    ]
+
+    const enum_secciones = [
+      {"numero":0,"vista":"seccion-matriculas"},
+      {"numero":1,"vista":"modal-selector-docente"},
+      {"numero":2,"vista":"modal-selector-certificado-estudio"},
+      {"numero":3,"vista":"modal-selector-certificado-notas"}
+    ]
+
     //# methods
 
     const clearform = () => {
-      director_id = 0;
-
-      let actual_generable_director = { docente_id: director_id };
-      Store.commit("set_actual_generable_director", actual_generable_director);
-      set_tipo_certificado("");
-
-      if (tipo_certificado === "ESTUDIO")
-        document.getElementById("datos_constancia_estudio_fecha").value = "";
-      if (tipo_certificado === "NOTAS") set_fecha_constancia_estudio();
-
-      if (tipo_certificado === "ESTUDIO")
-        document.getElementById("datos_constancia_estudio_razon").value = "";
-
-      Matricula_Global = undefined;
+      Store.commit("set_actual_generable_director", { docente_id: 0 });
+      set_tipo_certificado({"numero":0,"tipo":"NA"});      
+      set_matricula_global({});
+      set_seccion(enum_secciones[0])
+      Store.commit("set_actual_datos_certificado_estudio",{razon:"",fecha:""})
+      Store.commit("set_actual_datos_certificado_notas",{fecha:""})
     };
 
     //GENERAR BOLETINES
@@ -437,6 +490,7 @@ export default defineComponent({
       if (actual_periodo.value.periodo == 5) {
         Generable.informe_final_todos_file();
       }
+      clearform()
     };
 
     //GENERAR PLANILLA
@@ -447,16 +501,35 @@ export default defineComponent({
     };
 
     //GENERAR CERTIFICADO
-    const generar_certificado = (matricula) => {
+    const generar_certificado = () => {
       if (actual_periodo.value.periodo < 5) {
-        alert("En construcción!");
-        //Generable.certificado_estudio_file(matricula)
+        alert("Este reporte esta en construcción!");
+        //Generable.certificado_estudio_file(Matricula_Global.value)
       } else if (actual_periodo.value.periodo == 5) {
-        Generable.certificado_final_file(matricula);
+        Generable.certificado_final_file(Matricula_Global.value);
       }
     };
 
-    const validar_datos = () => {
+    const set_tipo_certificado = (obj) => {
+      tipo_certificado.value = obj;
+    };
+
+    const set_fecha_boletin = (e) => {
+      Store.commit("set_fecha_boletin",e.target.value);
+    };
+
+    const set_fecha_constancia_estudio = (e) => {
+      Store.commit("set_actual_datos_certificado_estudio",{razon: actual_datos_certificado.value.razon,fecha: e.target.value})
+    };
+    const set_razon_constancia_estudio = (e) => {
+      Store.commit("set_actual_datos_certificado_estudio",{razon: e.target.value,fecha: actual_datos_certificado.value.fecha})
+    };
+
+    const set_fecha_certificado_notas = (e) => {
+      Store.commit("set_actual_datos_certificado_notas",{fecha: e.target.value})
+    };
+
+    const validaciones_generales=()=>{
       errores.value = [];
       if (!matriculas.value.length) {
         errores.value.push("No hay matriculas creadas!");
@@ -476,176 +549,65 @@ export default defineComponent({
       if (actual_generable.value.recurso === 0) {
         errores.value.push("Seleccione generable");
       }
+    }
+
+    const generar_certificado_estudio = () => {
+      
+      validaciones_generales()
+      
       if (!errores.value.length) {
-        console.log("Datos válidos ...");
-        return true;
-      } else {
-        alert(errores.value[0]);
-        return false;
-      }
-    };
-
-    const set_tipo_certificado = (tipo) => {
-      tipo_certificado.value = tipo;
-    };
-
-    const set_fecha_boletin = () => {
-      fecha_boletin = document.getElementById("fecha_boletin").value;
-    };
-    const set_fecha_constancia_estudio = () => {
-      fecha_constancia_estudio = document.getElementById(
-        "datos_constancia_estudio_fecha",
-      ).value;
-    };
-    const set_fecha_certificado_estudio = () => {
-      fecha_certificado_estudio = document.getElementById(
-        "datos_constancia_estudio_fecha",
-      ).value;
-    };
-
-    const set_razon_constancia_estudio = () => {
-      razon_constancia_estudio = document.getElementById(
-        "datos_constancia_estudio_razon",
-      ).value;
-    };
-
-    const showAlert = () => {
-      alert("Por favor selecciona el periodo No. 5");
-    };
-
-    const generar_certificado_estudio = (matricula) => {
-      // console.log("Generando el Certificado de estudio...")
-      console.log("Validando datos del Certificado de estudio...");
-      errores.value = [];
-      if (!matriculas.value.length) {
-        errores.value.push("No hay matriculas creadas!");
-      }
-      if (actual_sede.value.sede_id === 0) {
-        errores.value.push("Seleccione sede");
-      }
-      if (actual_lectivo.value.lectivo_id === 0) {
-        errores.value.push("Seleccione lectivo");
-      }
-      if (actual_grado.value.grado_id === 0) {
-        errores.value.push("Seleccione grado");
-      }
-      if (actual_periodo.value.periodo === 0) {
-        errores.value.push("Seleccione periodo");
-      }
-      if (actual_generable.value.recurso === 0) {
-        errores.value.push("Seleccione generable");
-      }
-
-      if (!errores.value.length) {
-        if (actual_periodo.value.periodo <= 5) {
           //Validar datos de interfaz
-          if (fecha_certificado_estudio === "") {
-            alert(
-              "La fecha del certificado de estudio es requerida, por favor seleccione una fecha!",
-            );
-          } else if (razon_constancia_estudio === "") {
-            alert(
-              "La razón del certificado de estudio es requerida, no puede ser un texto vacío. Por favor digite la razón del certificado!",
-            );
-          } else {
-            //Generar certificado
-
-            let datos_certificado_estudio = {
-              razon: razon_constancia_estudio,
-              fecha: fecha_certificado_estudio,
-            };
-            Store.commit(
-              "set_actual_datos_certificado_estudio",
-              datos_certificado_estudio,
-            );
-
-            Generable.certificado_estudio_file_front(matricula);
-          }
+        if (actual_datos_certificado.value.fecha === "") {
+          alert("La fecha del certificado de estudio es requerida, por favor seleccione una fecha!");
+          return
         }
-        if (actual_periodo.value.periodo == 5) {
-          Generable.certificado_final_file(matricula);
+          
+        if (actual_datos_certificado.value.razon === "") {
+          alert("La razón del certificado de estudio es requerida, no puede ser un texto vacío. Por favor digite la razón del certificado!");
+          return
         }
+
+        Generable.certificado_estudio_file_front(Matricula_Global.value);
+        clearform()
+                
       } else {
         alert(errores.value[0]);
       }
     };
 
-    const generar_certificado_notas = (matricula) => {
-      errores.value = [];
-      if (!matriculas.value.length) {
-        errores.value.push("No hay matriculas creadas!");
-      }
-      if (actual_sede.value.sede_id === 0) {
-        errores.value.push("Seleccione sede");
-      }
-      if (actual_lectivo.value.lectivo_id === 0) {
-        errores.value.push("Seleccione lectivo");
-      }
-      if (actual_grado.value.grado_id === 0) {
-        errores.value.push("Seleccione grado");
-      }
-      if (actual_periodo.value.periodo === 0) {
-        errores.value.push("Seleccione periodo");
-      }
-      if (actual_generable.value.recurso === 0) {
-        errores.value.push("Seleccione generable");
-      }
-
+    const generar_certificado_notas = () => {
+      validaciones_generales()
+      
       if (!errores.value.length) {
-        //Validar datos de interfaz
-
-        if (fecha_constancia_estudio === "") {
-          alert(
-            "La fecha del certificado de estudio es requerida, por favor seleccione una fecha!",
-          );
-        } else {
-          //Generar certificado
-
-          let datos_certificado_notas = { fecha: fecha_constancia_estudio };
-          Store.commit(
-            "set_actual_datos_certificado_notas",
-            datos_certificado_notas,
-          );
-
-          generar_certificado(matricula);
+        if (actual_datos_certificado_notas.value.fecha === "") {
+          alert("La fecha del certificado de notas es requerida, por favor seleccione una fecha!");
+          return
         }
+        generar_certificado();
+        clearform()
       } else {
         alert(errores.value[0]);
       }
     };
 
-    const generar_archivo = (matricula) => {
-      errores.value = [];
-      if (!matriculas.value.length) {
-        errores.value.push("No hay matriculas creadas!");
+    const generar_archivo = () => {
+      
+      validaciones_generales()
+
+      if(actual_generable.value.recurso === 1 || actual_generable.value.recurso === 2){
+        if(Store.state.actual_generable_director.docente_id == 0)errores.value.push("Seleccione un docente");
       }
-      if (actual_sede.value.sede_id === 0) {
-        errores.value.push("Seleccione sede");
-      }
-      if (actual_lectivo.value.lectivo_id === 0) {
-        errores.value.push("Seleccione lectivo");
-      }
-      if (actual_grado.value.grado_id === 0) {
-        errores.value.push("Seleccione grado");
-      }
-      if (actual_periodo.value.periodo === 0) {
-        errores.value.push("Seleccione periodo");
-      }
-      if (actual_generable.value.recurso === 0) {
-        errores.value.push("Seleccione generable");
+
+      if(actual_generable.value.recurso === 1 && actual_periodo.value.periodo == 5){
+        if(!Store.state.actual_fecha_boletin){
+          errores.value.push("Seleccione una fecha")
+        }
+
       }
 
       if (!errores.value.length) {
-        //Obtener id de director del Store
-        let director_id = Store.state.actual_generable_director.docente_id;
-        Matricula_Global = matricula;
-        //Validar selección
-        console.log("director id", director_id);
-        if (director_id === 0) {
-          alert(
-            "Director no seleccionado. Por favor seleccione un director de curso!",
-          );
-        } else {
+        //set_matricula_global(matricula);
+        
           switch (actual_generable.value.recurso) {
             // rango 1-10
             case 1:
@@ -657,43 +619,8 @@ export default defineComponent({
             case 3:
               generar_planilla();
               break;
-            //rango 11-20
-            case 11:
-              generar_certificado(matricula);
-              break;
           }
-        }
-      } else {
-        alert(errores.value[0]);
-      }
-    };
 
-    const generar_estudiante_pdf = (json) => {
-      errores.value = [];
-
-      if (actual_sede.value.sede_id === 0) {
-        errores.value.push("Seleccione sede");
-      }
-      if (actual_lectivo.value.lectivo_id === 0) {
-        errores.value.push("Seleccione lectivo");
-      }
-      if (actual_grado.value.grado_id === 0) {
-        errores.value.push("Seleccione grado");
-      }
-      if (actual_periodo.value.periodo === 0) {
-        errores.value.push("Seleccione periodo");
-      }
-      if (actual_generable.value.recurso === 0) {
-        errores.value.push("Seleccione generable");
-      }
-
-      if (!errores.value.length) {
-        if (actual_periodo.value.periodo < 5) {
-          Generable.boletin_estudiante_file(json);
-        }
-        if (actual_periodo.value.periodo == 5) {
-          alert("boletín final");
-        }
       } else {
         alert(errores.value[0]);
       }
@@ -725,14 +652,17 @@ export default defineComponent({
       }
     };
 
-    const set_director = (number) => {
-      director_id = number;
-    };
+    const set_seccion = (obj)=>{
+      seccion.value = obj
+    }
+
+    const set_matricula_global =(obj)=>{
+      Matricula_Global.value = obj
+    }
 
     //# computed
     const estudiantes = computed(() => Store.state.estudiantes);
     const matriculas = computed(() => {
-      // console.log("Actualizando matriculas...",actual_generable.value)
 
       if (
         actual_generable.value.nombre === "boletín" ||
@@ -742,7 +672,6 @@ export default defineComponent({
         const matriculasActivas = Store.state.matriculas.filter((matri) => {
           return matri.estado == 1;
         });
-        // console.log("Matriculas activas: ",matriculasActivas)
         return matriculasActivas;
       }
 
@@ -753,6 +682,8 @@ export default defineComponent({
     const actual_periodo = computed(() => Store.state.actual_periodo);
     const actual_grado = computed(() => Store.state.actual_grado);
     const actual_generable = computed(() => Store.state.actual_generable);
+    const actual_datos_certificado = computed(() => Store.state.actual_datos_certificado_estudio);
+    const actual_datos_certificado_notas = computed(() => Store.state.actual_datos_certificado_notas)
 
     // #watch
     watch(actual_grado, (value) => {
@@ -766,12 +697,12 @@ export default defineComponent({
     });
 
     return {
+      enum_secciones,
+      enum_tipos_certificado,
       Utilities,
       generar_archivo,
-      generar_boletines,
       generar_informe,
       generar_planilla,
-      generar_estudiante_pdf,
       generar_certificado_estudio,
       generar_certificado_notas,
       actual_sede,
@@ -781,10 +712,7 @@ export default defineComponent({
       actual_generable,
       matriculas,
       Matricula_Global,
-      fecha_constancia_estudio,
-      razon_constancia_estudio,
-      director_id,
-      set_director,
+      set_matricula_global,
       set_fecha_constancia_estudio,
       set_razon_constancia_estudio,
       set_fecha_boletin,
@@ -792,12 +720,11 @@ export default defineComponent({
       filter_estudiante,
       filter_identificacion,
       verfificar_matriculas,
-      validar_datos,
       clearform,
       tipo_certificado,
       set_tipo_certificado,
-      set_fecha_certificado_estudio,
-      showAlert,
+      set_fecha_certificado_notas,
+      set_seccion,
     };
   },
   mounted() {

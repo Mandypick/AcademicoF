@@ -19,15 +19,16 @@ const actual_datos_certificado_estudio = () => {
 const actual_generable_director = () => {
   return Store.state.actual_generable_director;
 };
+const actual_fecha_boletin = () => {
+  return Store.state.actual_fecha_boletin;
+};
+
+const actual_data_certificado_notas = () => {
+  return Store.state.actual_datos_certificado_notas;
+};
 
 const Controller = {
   boletin_todos_file: async function () {
-    console.log("FRONT: boletin_todos_file");
-    console.log(
-      "actual_generable_director.docente_id: " +
-        actual_generable_director.docente_id,
-    );
-
     let json = {
       periodo: periodo().periodo,
       nombre_periodo: periodo().nombre,
@@ -74,6 +75,7 @@ const Controller = {
       lectivo_id: lectivo().lectivo_id,
       grado_id: grado().grado_id,
       docente_id: actual_generable_director().docente_id,
+      fecha_boletin: actual_fecha_boletin(),
     };
 
     const response = await Fetch.post_download(
@@ -185,8 +187,8 @@ const Controller = {
       lectivo: lectivo().numero,
       lectivo_id: lectivo().lectivo_id,
       grado_id: grado().grado_id,
+      fecha_constancia: actual_data_certificado_notas().fecha,
     };
-
     const response = await Fetch.post_download(
       "/generable/certificado_final_file",
       json,
@@ -219,53 +221,8 @@ const Controller = {
     return response;
   },
 
-  boletin_estudiante_file: async function (params) {
-    let json = {
-      ...params,
-      periodo: periodo().periodo,
-      nombre_periodo: periodo().nombre,
-      nombre_sede: sede().nombre,
-      sede_id: sede().sede_id,
-      lectivo: lectivo().numero,
-      lectivo_id: lectivo().lectivo_id,
-      grado_id: grado().grado_id,
-      docente_id: actual_generable_director().docente_id,
-    };
-
-    const response = await Fetch.post_download(
-      "/generable/boletin_estudiante_file",
-      json,
-    );
-
-    if (response.error === 0) {
-      var fileURL = window.URL.createObjectURL(new Blob([response.data]));
-      var fURL = document.createElement("a");
-      fURL.href = fileURL;
-      fURL.setAttribute(
-        "download",
-        "Boletin_" +
-          params.nombres.split(" ")[0] +
-          "_" +
-          params.identificacion +
-          ".pdf",
-      );
-      document.body.appendChild(fURL);
-      fURL.click();
-    }
-
-    if (response.error == 500) {
-      alert("Ocurrió un error inesperado al intentar generar el archivo!");
-      //Aplicacion.redirect_end_sesion(response)
-    }
-    return response;
-  },
-
   // Invocado desde component/general/Generables.vue
   certificado_estudio_file_front: async function (matricula) {
-    console.log(
-      "FRONT: Controllers/Generable.js -> certificado_estudio_file_front",
-    );
-
     let json = {
       matricula_id: matricula.matricula_id,
       sede_id: sede().sede_id,

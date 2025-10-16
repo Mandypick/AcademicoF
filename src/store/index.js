@@ -1,7 +1,6 @@
 import { createStore } from "vuex";
 import Config from "@/config";
 import Usuario from "@/controllers/Usuario";
-import Matricula from "@/controllers/Matricula";
 
 const _urlsb = () => {
   return Config.get("app", "urlsb");
@@ -78,10 +77,10 @@ const store = createStore({
         estudiante: { estudiante_id: 0, identificacion: "0" },
         faltas: 0,
       },
-      actual_datos_certificado_estudio: { razon: "", fecha: "01-01-1900" },
-      actual_datos_certificado_notas: { fecha: "01-01-1900" },
+      actual_datos_certificado_estudio: { razon: "", fecha: "" },
+      actual_datos_certificado_notas: { fecha: "" },
       actual_generable_director: { docente_id: 0 },
-      fecha_boletin: "01-01-1900",
+      actual_fecha_boletin: "",
     };
   },
 
@@ -193,8 +192,8 @@ const store = createStore({
     set_actual_generable_director(state, json) {
       state.actual_generable_director = json;
     },
-    set_fecha_boletin(state, json) {
-      state.fecha_boletin = json;
+    set_fecha_boletin(state, str) {
+      state.actual_fecha_boletin = str;
     },
   },
 

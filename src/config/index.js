@@ -3,7 +3,7 @@ import env from "@/config/env.js";
 //definir configuraciones de la aplicación
 
 const Config = {
-  version: "1.3.0.1 8-12-2024 13:08",
+  version: "1.4.0.0 15-10-2025 23:13",
 
   // development o production
   status: import.meta.env.VITE_ENVIRONMENT || "development",
