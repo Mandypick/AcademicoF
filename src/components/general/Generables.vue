@@ -259,7 +259,7 @@
       </div>
 
       <!-- Contenedor botón Generar -->
-      <div class="w-full px-6 mt-5 flow-root">
+      <div class="w-full mt-5 flow-root">
         <button
           @click="
             set_seccion(enum_secciones[0]); // vista-matriculas
@@ -272,9 +272,9 @@
         <button
           @click="
           generar_archivo()"
-          class="float-right my-1 w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded h-7 leading-6 text-gray-100 font-semibold text-center"
+          class="float-right my-1 w-60 px-4 bg-pink-700 shadow-pink-500 shadow-md cursor-pointer rounded h-7 leading-6 text-gray-100 font-semibold text-center capitalize"
         >
-          Generar Boletin
+          Generar {{ actual_generable.nombre }}
         </button>
         
       </div>
@@ -306,7 +306,7 @@
       <!-- 
             Contenedor datos solicitados
             -->
-      <div class="w-full px-4 mt-5">
+      <div class="w-full px-2 mt-5">
         <!-- Fecha del certificado -->
         <div class="w-full">
           <p class="mx-2 font-semibold text-gray-500 text-md">
@@ -336,7 +336,7 @@
       </div>
 
       <!-- Contenedor botón Generar Certificado -->
-      <div class="w-full px-6 mt-10 flow-root">
+      <div class="w-full mt-10 flow-root">
         <button
           @click="
             set_seccion(enum_secciones[0]);//vista-matriculas
@@ -381,7 +381,7 @@
       <!-- 
             Contenedor datos solicitados
             -->
-      <div class="w-full px-4 mt-5">
+      <div class="w-full px-2 mt-5">
         <!-- Fecha del certificado -->
         <div class="w-full">
           <p class="mx-2 font-semibold text-gray-500 text-md">
@@ -398,7 +398,7 @@
       </div>
 
       <!-- Contenedor botón Generar Certificado -->
-      <div class="w-full px-6 mt-10 flow-root">
+      <div class="w-full mt-10 flow-root">
         <button
           @click="
             set_seccion(enum_secciones[0]);//vista-matriculas
